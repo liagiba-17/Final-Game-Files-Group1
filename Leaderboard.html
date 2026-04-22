@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>GLOBAL LEADERBOARD</h1>
+    <div id="leaderboard-container">
+        <ul id="score-list"
+            style="list-style: none; padding: 0; font-size: 24px; color: #fcf7e0; text-shadow: 0 4px 10px orange;">
+        </ul>
+    </div>
+    <br>
+    <div class="nav">
+        <a href="index.html" class="small">Return to Title</a>
+    </div>
+
+    <script>
+        window.onload = function () {
+            const list = document.getElementById("score-list");
+            let data = JSON.parse(localStorage.getItem("leaderboard")) || [];
+
+            // Sort so the highest score is at the top
+            data.sort((a, b) => b.score - a.score);
+
+            if (data.length === 0) {
+                list.innerHTML = "<li>No legends recorded yet.</li>";
+            } else {
+                data.forEach((entry, i) => {
+                    const li = document.createElement("li");
+                    li.innerHTML = `#${ i + 1 } <b>${entry.name}</b> — ${entry.score} pts`;
+                    list.appendChild(li);
+                });
+            };
+        };
+    </script>
+</body>
+
+</html>

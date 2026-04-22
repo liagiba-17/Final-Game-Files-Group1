@@ -1,0 +1,367 @@
+/* ================================
+   CUSTOM FONT
+   ================================ */
+
+/* Loads a pixel-style font from a local TTF file */
+@font-face {
+    font-family: 'PixelFont';
+    src: url('04B_30__.ttf') format('truetype');
+}
+
+body, h1, h5, .cell, .main, input, button {
+    font-family: 'PixelFont', Arial, sans-serif;
+}
+
+/* ================================
+   BODY STYLING
+   ================================ */
+
+body {
+    background-image: url(https://i.pinimg.com/originals/55/e8/af/55e8af23ff4e1055efd3605624dceb66.gif); 
+    /* Sets animated background */
+
+    background-size: cover;                /* Makes image cover the whole screen */
+    font-family: Arial, Helvetica, sans-serif; /* Default fallback font */
+    text-align: center;                    /* Centers text horizontally */
+}
+
+/* ================================
+   MAIN TITLE
+   ================================ */
+
+body h1 {
+    font-size: 60px;                       /* Big title */
+    color: rgb(252, 247, 224);             /* Light cream color */
+    text-shadow: 0 8px 20px rgb(255, 166, 0); /* Glowing shadow */
+    font-family: 'PixelFont';              /* Pixel font */
+}
+
+/* Subtitle */
+body h5 {
+    margin-top: -10px;                     /* Pulls text upward */
+    font-size: 15px;
+    color: rgb(252, 247, 224);
+    text-shadow: 0 8px 20px rgb(19, 20, 26);
+    font-family: 'PixelFont';
+}
+
+body h6 {
+    font-size: 30px;                       /* Big title */
+    color: rgb(252, 247, 224);             /* Light cream color */
+    text-shadow: 0 8px 20px rgb(255, 166, 0); /* Glowing shadow */
+    font-family: 'PixelFont';              /* Pixel font */
+}
+
+/* ================================
+   GRID (WORDLE BOARD)
+   ================================ */
+
+.grid {
+    display: grid;                         /* Enables grid layout */
+    grid-template-columns: repeat(5, 50px);/* 5 equal columns */
+    gap: 5px;                              /* Space between cells */
+    justify-content: center;               /* Center grid horizontally */
+    margin: 20px;
+}
+
+/* ================================
+   CELL (LETTER BOX)
+   ================================ */
+
+.cell {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #ccc;                /* Light gray border */
+    font-size: 24px;
+    font-weight: bold;
+
+    display: flex;                         /* Enables centering */
+    align-items: center;                   /* Vertical center */
+    justify-content: center;               /* Horizontal center */
+
+    text-transform: uppercase;             /* Force capital letters */
+
+    /* POP ANIMATION WHEN LETTER APPEARS */
+    animation: pop 0.15s ease-in-out;
+}
+
+/* ================================
+   TEXT PARAGRAPHS
+   ================================ */
+
+body p {
+    color: rgb(252, 247, 224);
+    font-size: 12px;
+}
+
+/* ================================
+   RESULT COLORS
+   ================================ */
+
+.correct {
+    background: green;
+    color: white;
+    font-family: 'PixelFont';              /* Name used later in CSS */
+
+    /* Flip animation when answer is revealed */
+    animation: flip 0.5s ease forwards;
+}
+
+.present {
+    background: orange;
+    color: white;
+    border-style: dashed;
+    font-family: 'PixelFont';              /* Name used later in CSS */
+
+    animation: flip 0.5s ease forwards;
+}
+
+.absent {
+    background: gray;
+    color: white;
+    border-style: dotted;
+    font-family: 'PixelFont';              /* Name used later in CSS */
+
+    animation: flip 0.5s ease forwards;
+}
+
+/* ================================
+   MAIN CONTAINER
+   ================================ */
+
+.main {
+    display: flex;
+    flex-direction: column;                /* Stack vertically */
+    align-items: center;
+    font-family: 'PixelFont';
+}
+
+.main h1 {
+    font-size: 105px;
+}
+
+.main h2,
+.main h3,
+.main p {
+    color: white;
+    font-weight: bold;
+}
+
+/* ================================
+   NAV BUTTONS
+   ================================ */
+
+.nav,
+.nav2,
+.nav3,
+.nav4 {
+    transition: 0.3s ease;                 /* Smooth hover animation */
+}
+
+.nav3 {
+    font-family: 'PixelFont';
+}
+
+.nav { margin-top: 20px; }
+.nav2 { margin-top: 60px; }
+.nav3 { margin-top: 70px; }
+.nav4 { margin-top: 60px;
+        margin-bottom: 50px; }
+
+/* Moves button upward on hover */
+.nav:hover,
+.nav2:hover,
+.nav3:hover, 
+.nav4:hover {
+    transform: translateY(-8px);
+}
+
+/* Button style */
+.nav a,
+.nav2 a,
+.nav3 a,
+ .nav4 a {
+    text-decoration: dotted;
+    font-weight: 550;
+    color: #23232e;
+    border: 2px solid rgba(255, 187, 0, 0.822);
+    background-color: white;
+    font-size: 40px;
+    padding: 10px 20px;
+    border-radius: 10px;
+
+}
+
+/* Button hover effect */
+.nav a:hover,
+.nav2 a:hover,
+.nav3 a:hover,
+.nav4 a:hover {
+    color: white;
+    background-color: green;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.822);
+}
+
+/* Smaller button variant */
+.nav a.small {
+    font-family: 'Pixelfont';
+    font-size: 25px;
+    padding: 6px 12px;
+}
+
+/* ================================
+   RULES BOX
+   ================================ */
+
+.rules {
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgb(255, 166, 0);
+    transition: 0.3s ease;
+    text-align: justify;
+    margin-left: 575px;
+    margin-top: -20px;
+    width: fit-content;
+    border: 5px solid rgb(18, 18, 22);
+}
+
+/* Hover lift effect */
+.rules:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.822);
+}
+
+.rules h1 {
+    text-align: center;
+    color: #23232e;
+    text-shadow: none;
+    margin-bottom: 15px;
+    margin-top: -20px;
+}
+
+/* ================================
+   ANIMATIONS
+   ================================ */
+
+/* POP animation (letter appears) */
+@keyframes pop {
+    0% {
+        transform: scale(0.8);              /* Smaller at start */
+    }
+    100% {
+        transform: scale(1);                /* Normal size */
+    }
+}
+
+/* FLIP animation (result reveal) */
+@keyframes flip {
+    0% {
+        transform: rotateX(0);              /* Facing front */
+    }
+    50% {
+        transform: rotateX(90deg);          /* Half flip */
+    }
+    100% {
+        transform: rotateX(0);              /* Face front again */
+    }
+}
+
+input {
+    font-size: 20px;          /* Makes the text inside bigger */
+    padding: 10px 10px;       /* Adds space inside (top/bottom, left/right) */
+    border-radius: 12px;      /* Rounds the corners */
+    border: 3px solid rgba(255, 187, 0, 0.9); /* Thicker border */
+    cursor: pointer;          /* Shows hand cursor on hover */
+    font-family: 'PixelFont'; /* Matches pixel style */
+}
+
+/* Hover effect */
+input:hover {
+    background-color: green; /* Changes background when hovered */
+    color: white;            /* Text turns white */
+    transform: scale(1.08);  /* Slight zoom effect */
+    transition: 0.2s ease;   /* Smooth animation */
+}
+
+/* Click effect */
+input:active {
+    transform: scale(0.95);  /* Button presses down */
+}
+
+/* ================================
+   INLINE ALERT MESSAGE
+   ================================ */
+
+.alert-message {
+    color: white;                    /* Text color */
+    background-color: #b00020;       /* Red alert background */
+    padding: 10px 20px;              /* Space inside */
+    border-radius: 8px;              /* Rounded edges */
+    font-family: 'PixelFont';        /* Matches your style */
+    font-size: 14px;
+    margin: 15px auto;               /* Space around alert */
+    width: fit-content;
+
+    opacity: 0;                      /* Hidden by default */
+    transform: translateY(-10px);    /* Slightly above */
+    transition: all 0.3s ease;       /* Smooth animation */
+}
+
+button {
+    margin-top:-20px;
+    font-family: 'PixelFont';
+    text-decoration: dotted;
+    color: #23232e;
+    border: 2px solid rgba(255, 187, 0, 0.822);
+    background-color: white;
+    font-size: 20px;
+    padding: 10px 10px;
+    border-radius: 10px;
+}
+
+button:hover {
+    background-color: green; /* Changes background when hovered */
+    color: white;            /* Text turns white */
+    transform: scale(1.08);  /* Slight zoom effect */
+    transition: 0.2s ease;   /* Smooth animation */
+}
+label {
+ font-size: 30px;                       /* Big title */
+    color: rgb(252, 247, 224);             /* Light cream color */
+    text-shadow: 0 8px 20px rgb(255, 166, 0); /* Glowing shadow */
+    font-family: 'PixelFont'; 
+}
+h2 {
+    font-family: 'PixelFont';
+    text-decoration: dotted;
+    color: #23232e;
+    border: 2px solid rgba(255, 187, 0, 0.822);
+    background-color: white;
+    font-size: 20px;
+    padding: 10px 10px;
+    border-radius: 10px;
+    max-width: fit-content;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+
+title b {
+    margin-top: 30px;
+} 
+
+#score-list { 
+    font-family: 'PixelFont';
+    text-decoration: dotted;
+    color: #23232e;
+    font-size: 40px;
+    padding: 10px 10px;
+    border-radius: 10px;
+    max-width: fit-content;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+
+.nav3 a {
+    margin-top: 18px;
+}

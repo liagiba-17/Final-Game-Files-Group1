@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HOME</title>
+    <meta charset="UTF-8">
+    <meta name="author" content="Robelle Franzon P. Villasfer">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>MINI WORDLE</h1>
+    <h5 id="triesText"> Please submit your guess by clicking "Guess" or pressing Enter. </h5>
+    
+    <form onsubmit="checkGuess(); return false;">
+        <input type="text" id="guess" maxlength="5" autocomplete="off">
+        <button type="submit"> Guess </button>
+    </form>
+
+    <div id="grid" class="grid"></div>
+
+    <div>
+        <p id="alertMessage" class="alert-message"></p>
+    </div>
+
+    <div class="nav">
+        <a href="difficulty.html" class="small"> Go back </a>
+    </div>
+
+    <p id="message"></p>
+
+    <script src="script.js"></script>
+</body>
+</html>

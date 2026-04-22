@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>HOME</title>
+
+    <meta charset="UTF-8">
+    <meta name="author" content="Robelle Franzon P. Villasfer">
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+function startGame() {
+    let username = localStorage.getItem("username");
+
+    if (username && username.trim() !== "") {
+        window.location.href = "difficulty.html";
+    } else {
+        window.location.href = "username.html";
+    }
+}
+</script>
+<body>
+    
+    <div class="main">
+        <h1>MINI WORDLE</h1>
+        <div class="nav">
+            <a href="#" onclick="startGame()">PLAY GAME</a>
+        </div>
+        <div class="nav2">
+            <a href="rules.html">HOW TO PLAY</a>
+        </div>
+        <div class="nav3">
+            <a href="Leaderboard.html">LEADERBOARD </a>
+        </div>
+    </div>
+</body>
+
+</html>

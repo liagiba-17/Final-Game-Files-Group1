@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Difficulty</title>
+    <meta charset="UTF-8">
+    <meta name="author" content="Robelle Franzon P. Villasfer">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="checkUser()">
+
+    <h1 id="greetings"></h1>
+
+    <h6>Select Difficulty</h6>
+
+    <button type="button" onclick="sendDifficulty('Easy')">Easy</button>
+    <button type="button" onclick="sendDifficulty('Medium')">Medium</button>
+    <button type="button" onclick="sendDifficulty('Hard')">Hard</button>
+
+    <br><br><br><br>
+
+    <button onclick="logout()">Logout</button>
+
+    <br><br>
+
+    <div class="nav">
+        <a href="index.html" class="small">Go back</a>
+    </div>
+
+    <script>
+        function checkUser() {
+            let username = localStorage.getItem("username");
+
+            if (!username || username.trim() === "") {
+                alert("⚠️ You must sign in first!");
+                window.location.href = "index.html";
+                return;
+            }
+
+            document.getElementById("greetings").innerText =
+                "Hello, " + username + "!";
+        }
+
+        function sendDifficulty(level) {
+            window.location.href = "game.html?diff=" + level;
+        }
+
+        function logout() {
+            localStorage.removeItem("username");
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>
